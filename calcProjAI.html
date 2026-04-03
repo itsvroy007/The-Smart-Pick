@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ultimate Scientific Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 10px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .panel {
+            background: #1e1e2f;
+            padding: 15px;
+            border-radius: 12px;
+            color: white;
+            width: 360px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .display {
+            background: black;
+            color: #00ffcc;
+            padding: 15px;
+            font-size: 2rem;
+            text-align: right;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .mode {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        button {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            background: #2d2d44;
+            color: white;
+        }
+
+        button:hover {
+            background: #3f3f60;
+        }
+
+        .operator {
+            background: #ff9500;
+        }
+
+        .equal {
+            background: #00cc99;
+            grid-column: span 2;
+        }
+
+        .clear {
+            background: #ff3b3b;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 6px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 5px;
+            resize: none;
+        }
+
+        textarea {
+            height: 60px;
+        }
+
+        .history {
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+        }
+
+        .history-item {
+            background: #2d2d44;
+            padding: 6px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Calculator -->
+    <div class="panel">
+        <div id="display" class="display">0</div>
+
+        <div class="mode">
+            <button id="modeBtn" onclick="toggleMode()">DEG</button>
+            <button onclick="derivative()">d/dx</button>
+        </div>
+
+        <div class="buttons">
+            <button class="clear" onclick="clearAll()">C</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button onclick="press('(')">(</button>
+            <button onclick="press(')')">)</button>
+            <button class="operator" onclick="press('/')">÷</button>
+
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button class="operator" onclick="press('*')">×</button>
+            <button onclick="squareRoot()">√</button>
+
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button class="operator" onclick="press('-')">−</button>
+            <button onclick="square()">x²</button>
+
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button class="operator" onclick="press('+')">+</button>
+            <button onclick="reciprocal()">1/x</button>
+
+            <button onclick="press('0')">0</button>
+            <button onclick="press('.')">.</button>
+            <button onclick="sin()">sin</button>
+            <button onclick="cos()">cos</button>
+            <button onclick="tan()">tan</button>
+
+            <button onclick="log10()">log</button>
+            <button onclick="ln()">ln</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+
+        <div class="history" id="history-list"></div>
+    </div>
+</div>
+
+<script>
+    let expression = "";
+    let angleMode = "DEG";
+
+    function press(v) {
+        expression += v;
+        updateDisplay(expression);
+    }
+
+    function updateDisplay(v) {
+        document.getElementById("display").innerText = v;
+    }
+
+    function calculate() {
+        try {
+            let r = eval(expression);
+            addHistory(expression + " = " + r);
+            expression = r.toString();
+            updateDisplay(expression);
+        } catch {
+            updateDisplay("Error");
+        }
+    }
+
+    function clearAll() {
+        expression = "";
+        updateDisplay("0");
+    }
+
+    function deleteLast() {
+        expression = expression.slice(0, -1);
+        updateDisplay(expression || "0");
+    }
+
+    function addHistory(text) {
+        let div = document.createElement("div");
+        div.className = "history-item";
+        div.innerText = text;
+        document.getElementById("history-list").prepend(div);
+    }
+
+    function toggleMode() {
+        angleMode = angleMode === "DEG" ? "RAD" : "DEG";
+        document.getElementById("modeBtn").innerText = angleMode;
+    }
+
+    function toRad(v) {
+        return angleMode === "DEG" ? v * Math.PI / 180 : v;
+    }
+
+    function sci(result, label) {
+        addHistory(label + "(" + expression + ") = " + result);
+        expression = result.toString();
+        updateDisplay(expression);
+    }
+
+    function sin() { sci(Math.sin(toRad(eval(expression))), "sin"); }
+    function cos() { sci(Math.cos(toRad(eval(expression))), "cos"); }
+    function tan() { sci(Math.tan(toRad(eval(expression))), "tan"); }
+    function log10() { sci(Math.log10(eval(expression)), "log"); }
+    function ln() { sci(Math.log(eval(expression)), "ln"); }
+    function squareRoot() { sci(Math.sqrt(eval(expression)), "√"); }
+    function square() { sci(Math.pow(eval(expression), 2), "x²"); }
+    function reciprocal() { sci(1 / eval(expression), "1/x"); }
+
+    function derivative() {
+        let f = prompt("Enter function in x:");
+        if (!f) return;
+        let df = f.replace(/x\^(\d+)/g, (m, p) => `${p}*x^${p - 1}`)
+                    .replace(/\bx\b/g, "1");
+        alert("Derivative: " + df);
+        addHistory("d/dx(" + f + ") = " + df);
+    }
+
+    function parseMatrix(id) {
+        return document.getElementById(id).value
+            .trim()
+            .split("\n")
+            .map(r => r.trim().split(/\s+/).map(Number));
+    }
+
+
+    document.addEventListener("keydown", function (e) {
+        const k = e.key;
+        if ("0123456789+-*/().".includes(k)) press(k);
+        else if (k === "Enter") calculate();
+        else if (k === "Backspace") deleteLast();
+        else if (k === "Escape") clearAll();
+    });
+</script>
+
+</body>
+</html>

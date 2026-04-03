@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+    <title>
+        DOM proj
+    </title>
+    <head>
+        <style>
+            .CSSref_link{
+                font-family: Arial;
+                margin-top: 40px;
+                font-weight: 500;
+            }
+            .rps_game{
+                margin-top: 50px;
+            }
+            .calc{
+                margin-top: 45px;
+            }
+            .space{
+                margin-bottom: 45px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <p>
+            Youtube Subscribe Button
+        </p>
+        <button onclick="
+            Subscribed();
+        "
+        class="js-subs"> Subscribe </button>
+        <p class = 'rps_game'>
+            Rock Paper Scissor
+        </p>
+        <a href="" target="_blank">
+            Click here for Rps game
+        </a>
+        <p class="calc">
+            Amazon Shipping Calculator
+        </p>
+        <p>
+            Order under $40 = +$10 shipping cost
+        </p>
+        <p>
+            Order over $40 = FREE shipping cost
+        </p>
+        <input type="box" placeholder="Cost of order"
+        class="js-cost-input">
+        <p>
+            calTotal();
+        </p>
+        <button>
+            Calculate
+        </button>
+        <br>
+        <p class="space"></p>
+        <a class = 'CSSref_link' href="" target="_blank">
+            CSS version of these proj
+        </a>
+        
+        <script>
+            function Subscribed(){
+                const buttonElem= document.querySelector('.js-subs');
+                if (buttonElem.innerHTML === 'Subscribe'){
+                    buttonElem.innerHTML = 'Subscribed';
+                } 
+            }
+            function calTotal(){
+                const inputElem = document.querySelector('.js-cost-input');
+                let cost =Number(inputElem.value);
+                if(cost < 40){
+                    cost += 10;
+                }
+            }
+        </script>
+    </body>
+</html>
